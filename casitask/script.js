@@ -6,7 +6,13 @@
       "nav.features": "Funciones",
       "nav.download": "Descargar",
       "hero.platform": "Android APK · Claro y Oscuro",
-      "hero.title": "Tu organizador para las tareas en casa.",
+      "hero.titleLead": "Tu organizador para",
+      "hero.rotatePhrases": [
+        "las tareas en casa.",
+        "las compras del súper.",
+        "los pagos del mes.",
+        "el día a día en familia."
+      ],
       "hero.subtitle":
         "Organizá las tareas, recordatorios y listas de compras de tu casa en un solo lugar, compartido con quienes viven o colaboran con vos.",
       "hero.ctaPrimary": "Descargar APK",
@@ -128,7 +134,13 @@
       "nav.features": "Features",
       "nav.download": "Download",
       "hero.platform": "Android APK · Light & Dark",
-      "hero.title": "Your home task & household organizer.",
+      "hero.titleLead": "Your organizer for",
+      "hero.rotatePhrases": [
+        "home tasks.",
+        "grocery runs.",
+        "household bills.",
+        "shared living."
+      ],
       "hero.subtitle":
         "Organize chores, reminders, and shopping lists for your home in one shared place—built for daily life.",
       "hero.ctaPrimary": "Download APK",
@@ -331,6 +343,7 @@
     });
 
     updateAppHeader(currentTab, lang);
+    resetHeroRotation(lang);
     renderRelease(lang);
   }
 
@@ -436,6 +449,71 @@
     }
   });
 
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rotateIndex = 0;
+  let rotateTimer = null;
+
+  function resetHeroRotation(lang) {
+    const el = document.getElementById("heroRotate");
+    if (!el) return;
+    const phrases = I18N[lang]["hero.rotatePhrases"] || [];
+    rotateIndex = 0;
+    el.classList.remove("is-exiting", "is-entering");
+    el.textContent = phrases[0] || "";
+  }
+
+  function startHeroRotation() {
+    if (prefersReducedMotion) return;
+    const el = document.getElementById("heroRotate");
+    if (!el) return;
+    if (rotateTimer) clearInterval(rotateTimer);
+
+    rotateTimer = setInterval(() => {
+      if (document.hidden) return;
+      const phrases = I18N[currentLang]["hero.rotatePhrases"] || [];
+      if (phrases.length < 2) return;
+
+      el.classList.add("is-exiting");
+      setTimeout(() => {
+        rotateIndex = (rotateIndex + 1) % phrases.length;
+        el.classList.remove("is-exiting");
+        el.classList.add("is-entering");
+        el.textContent = phrases[rotateIndex];
+        void el.offsetWidth;
+        el.classList.remove("is-entering");
+      }, 240);
+    }, 3400);
+  }
+
+  function initScrollReveals() {
+    const targets = document.querySelectorAll("[data-reveal]");
+    if (!targets.length) return;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    document.documentElement.classList.add("js-anim");
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
   initTheme();
   applyLanguage(currentLang);
+  initScrollReveals();
+  startHeroRotation();
 })();

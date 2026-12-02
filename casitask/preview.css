@@ -59,7 +59,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 550px;
+  height: 560px;
   border: 1px solid var(--border);
 }
 
@@ -110,6 +110,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 62px;
   padding: 8px 14px 10px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -192,9 +193,9 @@
 /* Viewport */
 .app-viewport {
   flex: 1;
+  min-height: 0;
   padding: 10px 12px 12px;
   overflow-y: auto;
-  max-height: 412px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -203,12 +204,24 @@
   display: none;
 }
 
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .app-panel {
   display: none;
 }
 
 .app-panel.is-active {
   display: block;
+  animation: panelFadeIn 0.18s ease-out;
 }
 
 /* Home Screen (HomeLedgerContent.tsx) */

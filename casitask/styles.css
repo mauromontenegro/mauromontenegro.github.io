@@ -983,3 +983,108 @@ code {
     text-align: center;
   }
 }
+
+/* Motion & Scroll Reveals */
+.hero-rotate-wrap {
+  display: block;
+}
+
+.hero-rotate {
+  display: inline-block;
+  color: var(--primary);
+  transition-property: opacity, transform;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-rotate.is-exiting {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.hero-rotate.is-entering {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: 0s;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim .hero-title {
+    animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.js-anim .hero-subtitle {
+    animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  html.js-anim .hero-cta-row,
+  html.js-anim .hero-meta {
+    animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+
+  html.js-anim .hero-highlights {
+    animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+
+  html.js-anim .hero-preview {
+    animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  html.js-anim [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition-property: opacity, transform;
+    transition-duration: 0.45s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js-anim [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  html.js-anim .feature-card:nth-child(2) { transition-delay: 60ms; }
+  html.js-anim .feature-card:nth-child(3) { transition-delay: 120ms; }
+  html.js-anim .feature-card:nth-child(4) { transition-delay: 180ms; }
+  html.js-anim .feature-card:nth-child(5) { transition-delay: 240ms; }
+  html.js-anim .feature-card:nth-child(6) { transition-delay: 300ms; }
+  html.js-anim .install-card[data-reveal] { transition-delay: 90ms; }
+}
+
+@media (hover: hover) {
+  .feature-card {
+    transition-property: opacity, transform, border-color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
