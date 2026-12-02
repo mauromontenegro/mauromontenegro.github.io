@@ -73,11 +73,11 @@
       "app.settings.notifTitle": "Recordatorios activos",
       "app.settings.notifSub": "Alarmas locales y push habilitados",
 
-      "preview.tabHome": "Hogar",
+      "preview.tabHome": "Home",
       "preview.tabTasks": "Tareas",
       "preview.tabShopping": "Compras",
-      "preview.tabSettings": "Configuración",
-      "preview.caption": "Vista previa interactiva · Probá las pestañas de la app",
+      "preview.tabSettings": "Config.",
+      "preview.caption": "Vista previa interactiva · Elegí una pestaña y desplazate para ver cada pantalla.",
 
       "features.kicker": "Pensada para la convivencia",
       "features.title": "Todo lo que pasa en casa, en orden",
@@ -205,7 +205,7 @@
       "preview.tabTasks": "Tasks",
       "preview.tabShopping": "Shopping",
       "preview.tabSettings": "Settings",
-      "preview.caption": "Interactive preview · Try the app tabs",
+      "preview.caption": "Interactive preview · Select a tab and scroll to explore each screen.",
 
       "features.kicker": "Built for shared living",
       "features.title": "Everything at home, in order",
@@ -342,7 +342,6 @@
       btn.setAttribute("aria-pressed", String(isActive));
     });
 
-    updateAppHeader(currentTab, lang);
     resetHeroRotation(lang);
     renderRelease(lang);
   }
@@ -392,13 +391,14 @@
     });
   }
 
-  function syncSettingsThemeSegment(theme) {
-    const segs = document.querySelectorAll(".theme-segmented .seg-item");
-    if (segs.length === 3) {
-      segs[0].classList.remove("is-active");
-      segs[1].classList.toggle("is-active", theme === "light");
-      segs[2].classList.toggle("is-active", theme === "dark");
-    }
+  function updateScreenshotsForTheme(theme) {
+    const suffix = theme === "dark" ? "dark" : "light";
+    document.querySelectorAll(".app-screenshot[data-screen]").forEach((img) => {
+      const screen = img.getAttribute("data-screen");
+      if (screen) {
+        img.src = `./assets/screenshots/cropped/${screen}-${suffix}.jpg`;
+      }
+    });
   }
 
   function initTheme() {
@@ -406,7 +406,7 @@
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = saved || (prefersDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
-    syncSettingsThemeSegment(theme);
+    updateScreenshotsForTheme(theme);
   }
 
   document.getElementById("themeToggle").addEventListener("click", () => {
@@ -414,7 +414,7 @@
     const next = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("casitask-theme", next);
-    syncSettingsThemeSegment(next);
+    updateScreenshotsForTheme(next);
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -439,7 +439,8 @@
       document.querySelectorAll(".app-panel").forEach((panel) => {
         panel.classList.toggle("is-active", panel.getAttribute("data-panel") === target);
       });
-      updateAppHeader(target, currentLang);
+      const viewport = document.getElementById("appViewport");
+      if (viewport) viewport.scrollTop = 0;
     });
   });
 

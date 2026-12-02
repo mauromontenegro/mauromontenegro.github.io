@@ -194,7 +194,8 @@
 .app-viewport {
   flex: 1;
   min-height: 0;
-  padding: 10px 12px 12px;
+  padding: 0;
+  background: var(--bg);
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -202,6 +203,14 @@
 
 .app-viewport::-webkit-scrollbar {
   display: none;
+}
+
+.app-screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 @keyframes panelFadeIn {
