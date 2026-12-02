@@ -28,50 +28,54 @@
       "hero.h3Title": "Listas de compras y widgets",
       "hero.h3Desc": "Tachá ítems en tiempo real y mirá tus pendientes desde el inicio.",
 
-      "app.homeName": "Hogar Centro",
+      "app.homeName": "Mi casa",
       "app.kindTask": "Tarea",
       "app.kindMilestone": "Hito",
-      "app.home.greeting": "Hola, Mauro",
-      "app.home.context": "Hogar Centro · Administrador",
-      "app.home.members": "3 miembros",
-      "app.home.invites": "1 invitación",
+      "app.home.greeting": "Hola, Mauro Montenegro",
+      "app.home.context": "Mi casa · Administrador",
+      "app.home.members": "1 miembro",
+      "app.home.invites": "1 invitación pendiente",
       "app.home.manageBtn": "Gestionar hogar",
       "app.home.homesBtn": "Mis hogares",
       "app.home.briefTitle": "1 tarea vencida",
-      "app.home.briefBody": "Revisá lo pendiente para ponerte al día.",
-      "app.home.annToday": "Tareas hoy",
+      "app.home.briefBody": "Hay tareas que necesitan atención antes de seguir con el día.",
+      "app.home.annToday": "Tareas para hoy",
       "app.home.annLists": "Listas abiertas",
       "app.home.agenda": "Agenda inmediata",
-      "app.home.overdueGroup": "VENCIDAS",
-      "app.home.todayGroup": "HOY",
+      "app.home.overdueGroup": "Vencidas",
+      "app.home.todayGroup": "Hoy",
       "app.home.t1": "Pagar expensas",
-      "app.home.t1Date": "Ayer",
-      "app.home.t2": "Limpiar filtro del aire",
-      "app.home.t2Date": "Hoy 19:00",
+      "app.home.t2": "Limpiar filtro de aire",
+      "app.home.upcoming": "Próximas",
+      "app.home.t3": "Cargar combustible",
+      "app.home.t4": "Renovar seguro",
       "app.home.shopping": "Compras pendientes",
 
-      "app.tasks.newBtn": "Nueva tarea",
-      "app.tasks.search": "Buscar tareas...",
+      "app.tasks.newBtn": "Nueva tarea o hito",
+      "app.tasks.search": "Título o descripción",
       "app.tasks.overdue": "Vencida",
       "app.tasks.pending": "Pendiente",
-      "app.tasks.m1": "Ayer · Todos",
-      "app.tasks.m2": "Hoy 19:00 · Mauro",
-      "app.tasks.t3": "Renovar seguro del hogar",
-      "app.tasks.m3": "Viernes 10:00 · Todos",
+      "app.tasks.everyone": "Todos",
 
-      "app.shopping.input": "Buscar o crear lista...",
-      "app.shopping.activeTitle": "Listas activas (2)",
-      "app.shopping.l1": "Compra semanal",
-      "app.shopping.d1": "Actualizada hoy",
-      "app.shopping.l2": "Ferretería y hogar",
-      "app.shopping.d2": "Hace 2 días",
+      "app.shopping.input": "Busca o crea una lista",
+      "app.shopping.activeTitle": "Pendientes (2)",
+      "app.shopping.l1": "Supermercado",
+      "app.shopping.d1": "Creada el 02/12/2026 · Modificada hace 2 minutos",
+      "app.shopping.l2": "Ferretería",
+      "app.shopping.d2": "Creada el 02/12/2026 · Modificada hace 1 minuto",
 
-      "app.settings.themeLabel": "Apariencia",
+      "app.settings.screenTitle": "Configuración",
+      "app.settings.themeLabel": "Tema",
+      "app.settings.themeDesc": "Elegí cómo querés ver Casitask en este dispositivo.",
       "app.settings.sys": "Sistema",
       "app.settings.light": "Claro",
       "app.settings.dark": "Oscuro",
-      "app.settings.notifTitle": "Recordatorios activos",
-      "app.settings.notifSub": "Alarmas locales y push habilitados",
+      "app.settings.versionTitle": "Versión 2026.12.01",
+      "app.settings.buildNum": "Compilación 2",
+      "app.settings.changelogBtn": "Ver cambios",
+      "app.settings.sessionTitle": "Sesión",
+      "app.settings.signedAs": "Ingresaste como",
+      "app.settings.signOut": "Cerrar sesión",
 
       "preview.tabHome": "Home",
       "preview.tabTasks": "Tareas",
@@ -156,50 +160,54 @@
       "hero.h3Title": "Shopping lists & widgets",
       "hero.h3Desc": "Check off items in real time and view tasks on your home screen.",
 
-      "app.homeName": "Downtown Home",
+      "app.homeName": "My home",
       "app.kindTask": "Task",
       "app.kindMilestone": "Milestone",
-      "app.home.greeting": "Hi, Mauro",
-      "app.home.context": "Downtown Home · Admin",
-      "app.home.members": "3 members",
-      "app.home.invites": "1 invitation",
+      "app.home.greeting": "Hi, Mauro Montenegro",
+      "app.home.context": "My home · Admin",
+      "app.home.members": "1 member",
+      "app.home.invites": "1 pending invitation",
       "app.home.manageBtn": "Manage home",
       "app.home.homesBtn": "My homes",
       "app.home.briefTitle": "1 overdue task",
-      "app.home.briefBody": "Review what's pending to catch up.",
+      "app.home.briefBody": "There are tasks that need attention before moving on.",
       "app.home.annToday": "Tasks today",
       "app.home.annLists": "Open lists",
       "app.home.agenda": "Immediate agenda",
-      "app.home.overdueGroup": "OVERDUE",
-      "app.home.todayGroup": "TODAY",
+      "app.home.overdueGroup": "Overdue",
+      "app.home.todayGroup": "Today",
       "app.home.t1": "Pay building fees",
-      "app.home.t1Date": "Yesterday",
       "app.home.t2": "Clean AC filter",
-      "app.home.t2Date": "Today 19:00",
+      "app.home.upcoming": "Upcoming",
+      "app.home.t3": "Refuel car",
+      "app.home.t4": "Renew insurance",
       "app.home.shopping": "Pending shopping",
 
-      "app.tasks.newBtn": "New task",
-      "app.tasks.search": "Search tasks...",
+      "app.tasks.newBtn": "New task or milestone",
+      "app.tasks.search": "Title or description",
       "app.tasks.overdue": "Overdue",
       "app.tasks.pending": "Pending",
-      "app.tasks.m1": "Yesterday · Everyone",
-      "app.tasks.m2": "Today 19:00 · Mauro",
-      "app.tasks.t3": "Renew home insurance",
-      "app.tasks.m3": "Friday 10:00 · Everyone",
+      "app.tasks.everyone": "Everyone",
 
-      "app.shopping.input": "Search or create list...",
-      "app.shopping.activeTitle": "Active lists (2)",
-      "app.shopping.l1": "Weekly groceries",
-      "app.shopping.d1": "Updated today",
-      "app.shopping.l2": "Hardware & home",
-      "app.shopping.d2": "2 days ago",
+      "app.shopping.input": "Search or create a list",
+      "app.shopping.activeTitle": "Pending (2)",
+      "app.shopping.l1": "Supermarket",
+      "app.shopping.d1": "Created 02/12/2026 · Updated 2 min ago",
+      "app.shopping.l2": "Hardware store",
+      "app.shopping.d2": "Created 02/12/2026 · Updated 1 min ago",
 
-      "app.settings.themeLabel": "Appearance",
+      "app.settings.screenTitle": "Settings",
+      "app.settings.themeLabel": "Theme",
+      "app.settings.themeDesc": "Choose how you want Casitask to look on this device.",
       "app.settings.sys": "System",
       "app.settings.light": "Light",
       "app.settings.dark": "Dark",
-      "app.settings.notifTitle": "Reminders enabled",
-      "app.settings.notifSub": "Local alarms and push notifications active",
+      "app.settings.versionTitle": "Version 2026.12.01",
+      "app.settings.buildNum": "Build 2",
+      "app.settings.changelogBtn": "View changelog",
+      "app.settings.sessionTitle": "Session",
+      "app.settings.signedAs": "Signed in as",
+      "app.settings.signOut": "Sign out",
 
       "preview.tabHome": "Home",
       "preview.tabTasks": "Tasks",
@@ -259,7 +267,7 @@
   };
 
   const HEADER_ICONS = {
-    tasks: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="m9 12 2 2 4-4"></path></svg>`,
+    tasks: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>`,
     shopping: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>`,
     settings: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>`
   };
@@ -310,7 +318,7 @@
           ? "preview.tabTasks"
           : tab === "shopping"
             ? "preview.tabShopping"
-            : "preview.tabSettings";
+            : "app.settings.screenTitle";
       title.textContent = dict[titleKey];
       sub.textContent = dict["app.homeName"];
       sub.hidden = false;
@@ -342,6 +350,7 @@
       btn.setAttribute("aria-pressed", String(isActive));
     });
 
+    updateAppHeader(currentTab, lang);
     resetHeroRotation(lang);
     renderRelease(lang);
   }
@@ -391,14 +400,13 @@
     });
   }
 
-  function updateScreenshotsForTheme(theme) {
-    const suffix = theme === "dark" ? "dark" : "light";
-    document.querySelectorAll(".app-screenshot[data-screen]").forEach((img) => {
-      const screen = img.getAttribute("data-screen");
-      if (screen) {
-        img.src = `./assets/screenshots/cropped/${screen}-${suffix}.jpg`;
-      }
-    });
+  function syncSettingsThemeSegment(theme) {
+    const segs = document.querySelectorAll(".theme-segmented .seg-item");
+    if (segs.length === 3) {
+      segs[0].classList.remove("is-active");
+      segs[1].classList.toggle("is-active", theme === "light");
+      segs[2].classList.toggle("is-active", theme === "dark");
+    }
   }
 
   function initTheme() {
@@ -406,7 +414,7 @@
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = saved || (prefersDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
-    updateScreenshotsForTheme(theme);
+    syncSettingsThemeSegment(theme);
   }
 
   document.getElementById("themeToggle").addEventListener("click", () => {
@@ -414,7 +422,7 @@
     const next = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("casitask-theme", next);
-    updateScreenshotsForTheme(next);
+    syncSettingsThemeSegment(next);
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -439,6 +447,7 @@
       document.querySelectorAll(".app-panel").forEach((panel) => {
         panel.classList.toggle("is-active", panel.getAttribute("data-panel") === target);
       });
+      updateAppHeader(target, currentLang);
       const viewport = document.getElementById("appViewport");
       if (viewport) viewport.scrollTop = 0;
     });

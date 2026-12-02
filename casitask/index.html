@@ -180,43 +180,409 @@
                   </div>
                 </div>
 
-                <!-- Real App Screenshots (scrollable for Home & Tasks) -->
-                <div class="app-viewport" id="appViewport">
+                <!-- Dynamic ScreenHeader matching real app -->
+                <div class="app-screen-header">
+                  <div class="app-header-icon-wrap">
+                    <img src="./assets/icon.png" alt="" class="app-header-logo" id="appHeaderLogo" width="32" height="32" />
+                    <div class="app-header-plate" id="appHeaderPlate" hidden></div>
+                  </div>
+                  <div class="app-header-text">
+                    <span class="app-header-title" id="appHeaderTitle">Casitask</span>
+                    <span class="app-header-sub" id="appHeaderSub" hidden>Mi casa</span>
+                  </div>
+                  <div class="app-header-bell" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                    </svg>
+                    <span class="bell-badge">7</span>
+                  </div>
+                </div>
+
+                <!-- Scrollable App Viewport -->
+                <div class="app-viewport is-padded" id="appViewport">
+                  <!-- TAB 1: HOME -->
                   <div class="app-panel is-active" data-panel="home">
-                    <img
-                      class="app-screenshot"
-                      data-screen="home"
-                      src="./assets/screenshots/cropped/home-light.jpg"
-                      alt="Casitask Home"
-                      loading="eager"
-                    />
+                    <div class="app-hero-card">
+                      <div class="app-hero-greeting" data-i18n="app.home.greeting">Hola, Mauro Montenegro</div>
+                      <div class="app-hero-context" data-i18n="app.home.context">Mi casa · Administrador</div>
+                      <div class="app-hero-meta-row">
+                        <span class="app-hero-meta-item">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                          <span data-i18n="app.home.members">1 miembro</span>
+                        </span>
+                        <span class="app-meta-dot">•</span>
+                        <span class="app-hero-meta-item is-warning">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                          <span data-i18n="app.home.invites">1 invitación pendiente</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="app-hero-actions">
+                      <div class="app-hero-btn is-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <span data-i18n="app.home.manageBtn">Gestionar hogar</span>
+                      </div>
+                      <div class="app-hero-btn is-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>
+                        <span data-i18n="app.home.homesBtn">Mis hogares</span>
+                      </div>
+                    </div>
+
+                    <div class="app-daily-brief">
+                      <div class="brief-top is-centered">
+                        <svg class="brief-center-icon text-danger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <div class="brief-title text-danger" data-i18n="app.home.briefTitle">1 tarea vencida</div>
+                        <p class="brief-body" data-i18n="app.home.briefBody">Hay tareas que necesitan atención antes de seguir con el día.</p>
+                      </div>
+                      <div class="brief-annotations">
+                        <div class="brief-ann-col">
+                          <div class="brief-ann-val">
+                            <svg class="text-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <strong>1</strong>
+                          </div>
+                          <span class="brief-ann-lbl" data-i18n="app.home.annToday">Tareas para hoy</span>
+                        </div>
+                        <div class="brief-ann-div"></div>
+                        <div class="brief-ann-col">
+                          <div class="brief-ann-val">
+                            <svg class="text-success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+                            <strong>2</strong>
+                          </div>
+                          <span class="brief-ann-lbl" data-i18n="app.home.annLists">Listas abiertas</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="app-section-head">
+                      <div class="app-section-plate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
+                      </div>
+                      <span class="app-section-title" data-i18n="app.home.agenda">Agenda inmediata</span>
+                    </div>
+
+                    <div class="app-ledger-surface">
+                      <div class="app-group-header">
+                        <span class="text-danger" data-i18n="app.home.overdueGroup">Vencidas</span>
+                        <span>1</span>
+                      </div>
+                      <div class="app-ledger-row">
+                        <svg class="row-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <div class="app-row-body">
+                          <span class="app-row-title" data-i18n="app.home.t1">Pagar expensas</span>
+                          <div class="app-row-meta">
+                            <span class="meta-chip-text">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                              02/12/2026 09:15
+                            </span>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+                          </div>
+                        </div>
+                        <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                      </div>
+
+                      <div class="app-group-header has-top-border">
+                        <span data-i18n="app.home.todayGroup">Hoy</span>
+                        <span>1</span>
+                      </div>
+                      <div class="app-ledger-row has-top-border">
+                        <div class="app-row-body">
+                          <span class="app-row-title" data-i18n="app.home.t2">Limpiar filtro de aire</span>
+                          <div class="app-row-meta">
+                            <span class="meta-chip-text">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                              02/12/2026 19:00
+                            </span>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg>
+                          </div>
+                        </div>
+                        <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                      </div>
+                    </div>
+
+                    <div class="app-section-head is-spaced">
+                      <div class="app-section-plate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      </div>
+                      <span class="app-section-title" data-i18n="app.home.upcoming">Próximas</span>
+                    </div>
+
+                    <div class="app-ledger-surface">
+                      <div class="app-ledger-row">
+                        <div class="app-row-body">
+                          <span class="app-row-title" data-i18n="app.home.t3">Cargar combustible</span>
+                          <div class="app-row-meta">
+                            <span class="meta-chip-text">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                              03/12/2026 10:00
+                            </span>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
+                          </div>
+                        </div>
+                        <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                      </div>
+                      <div class="app-ledger-row has-top-border">
+                        <div class="app-row-body">
+                          <span class="app-row-title" data-i18n="app.home.t4">Renovar seguro</span>
+                          <div class="app-row-meta">
+                            <span class="meta-chip-text">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                              10/12/2026 08:00
+                            </span>
+                            <svg class="mini-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                          </div>
+                        </div>
+                        <svg class="row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                      </div>
+                    </div>
+
+                    <div class="app-section-head is-spaced">
+                      <div class="app-section-plate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+                      </div>
+                      <span class="app-section-title" data-i18n="app.home.shopping">Compras pendientes</span>
+                    </div>
+
+                    <div class="app-ledger-surface">
+                      <div class="app-shopping-summary-row">
+                        <span class="app-row-title" data-i18n="app.shopping.l2">Ferretería</span>
+                        <div class="progress-row">
+                          <div class="progress-track"><div class="progress-fill" style="width: 25%"></div></div>
+                          <span class="progress-text">25% (1/4)</span>
+                        </div>
+                      </div>
+                      <div class="app-shopping-summary-row has-top-border">
+                        <span class="app-row-title" data-i18n="app.shopping.l1">Supermercado</span>
+                        <div class="progress-row">
+                          <div class="progress-track"><div class="progress-fill" style="width: 60%"></div></div>
+                          <span class="progress-text">60% (3/5)</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+
+                  <!-- TAB 2: TASKS -->
                   <div class="app-panel" data-panel="tasks">
-                    <img
-                      class="app-screenshot"
-                      data-screen="tasks"
-                      src="./assets/screenshots/cropped/tasks-light.jpg"
-                      alt="Casitask Tareas"
-                      loading="lazy"
-                    />
+                    <div class="app-primary-btn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span data-i18n="app.tasks.newBtn">Nueva tarea o hito</span>
+                    </div>
+
+                    <div class="app-search-row">
+                      <div class="app-search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        <span data-i18n="app.tasks.search">Título o descripción</span>
+                      </div>
+                      <div class="app-filter-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                      </div>
+                    </div>
+
+                    <div class="task-cards-stack">
+                      <!-- Card 1: Pagar expensas (Vencida, Wallet, Series, Tarea) -->
+                      <div class="task-card">
+                        <span class="task-card-title" data-i18n="app.home.t1">Pagar expensas</span>
+                        <div class="task-card-meta">
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                            02/12/2026 (09:15)
+                          </span>
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span data-i18n="app.tasks.everyone">Todos</span>
+                          </span>
+                        </div>
+                        <div class="task-footer-row">
+                          <div class="task-icon-badges" aria-hidden="true">
+                            <span class="icon-badge badge-cat-wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span>
+                            <span class="icon-badge badge-series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span>
+                            <span class="icon-badge badge-neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span>
+                            <span class="icon-badge badge-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+                          </div>
+                          <div class="task-actions-row" aria-hidden="true">
+                            <span class="task-act-btn is-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span>
+                            <span class="task-act-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></span>
+                            <span class="task-act-btn is-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 2: Limpiar filtro de aire (Pendiente, Home, Alarm, Tarea) -->
+                      <div class="task-card">
+                        <span class="task-card-title" data-i18n="app.home.t2">Limpiar filtro de aire</span>
+                        <div class="task-card-meta">
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                            02/12/2026 (19:00)
+                          </span>
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span data-i18n="app.tasks.everyone">Todos</span>
+                          </span>
+                        </div>
+                        <div class="task-footer-row">
+                          <div class="task-icon-badges" aria-hidden="true">
+                            <span class="icon-badge badge-cat-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+                            <span class="icon-badge badge-neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg></span>
+                            <span class="icon-badge badge-neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span>
+                            <span class="icon-badge badge-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 13.5 13.5"></polyline></svg></span>
+                          </div>
+                          <div class="task-actions-row" aria-hidden="true">
+                            <span class="task-act-btn is-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span>
+                            <span class="task-act-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></span>
+                            <span class="task-act-btn is-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 3: Cargar combustible (Pendiente, Car, Tarea) -->
+                      <div class="task-card">
+                        <span class="task-card-title" data-i18n="app.home.t3">Cargar combustible</span>
+                        <div class="task-card-meta">
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                            03/12/2026 (10:00)
+                          </span>
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Mauro Montenegro
+                          </span>
+                        </div>
+                        <div class="task-footer-row">
+                          <div class="task-icon-badges" aria-hidden="true">
+                            <span class="icon-badge badge-cat-car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span>
+                            <span class="icon-badge badge-neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span>
+                            <span class="icon-badge badge-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 13.5 13.5"></polyline></svg></span>
+                          </div>
+                          <div class="task-actions-row" aria-hidden="true">
+                            <span class="task-act-btn is-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span>
+                            <span class="task-act-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></span>
+                            <span class="task-act-btn is-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Card 4: Renovar seguro (Pendiente, Home, Hito) -->
+                      <div class="task-card">
+                        <span class="task-card-title" data-i18n="app.home.t4">Renovar seguro</span>
+                        <div class="task-card-meta">
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg>
+                            10/12/2026 (08:00)
+                          </span>
+                          <span class="meta-chip-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span data-i18n="app.tasks.everyone">Todos</span>
+                          </span>
+                        </div>
+                        <div class="task-footer-row">
+                          <div class="task-icon-badges" aria-hidden="true">
+                            <span class="icon-badge badge-cat-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+                            <span class="icon-badge badge-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg></span>
+                            <span class="icon-badge badge-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 13.5 13.5"></polyline></svg></span>
+                          </div>
+                          <div class="task-actions-row" aria-hidden="true">
+                            <span class="task-act-btn is-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg></span>
+                            <span class="task-act-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></span>
+                            <span class="task-act-btn is-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+
+                  <!-- TAB 3: SHOPPING -->
                   <div class="app-panel" data-panel="shopping">
-                    <img
-                      class="app-screenshot"
-                      data-screen="shopping"
-                      src="./assets/screenshots/cropped/shopping-light.jpg"
-                      alt="Casitask Compras"
-                      loading="lazy"
-                    />
+                    <div class="shopping-toolbar">
+                      <div class="app-search-box is-grow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        <span data-i18n="app.shopping.input">Busca o crea una lista</span>
+                      </div>
+                      <div class="shopping-add-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </div>
+                    </div>
+
+                    <div class="shopping-section-title" data-i18n="app.shopping.activeTitle">Pendientes (2)</div>
+
+                    <div class="shopping-cards-stack">
+                      <div class="shopping-list-card">
+                        <div class="shopping-list-name" data-i18n="app.shopping.l2">Ferretería</div>
+                        <div class="progress-row">
+                          <div class="progress-track"><div class="progress-fill" style="width: 25%"></div></div>
+                          <span class="progress-text">25% (1/4)</span>
+                        </div>
+                        <div class="shopping-list-date">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                          <span data-i18n="app.shopping.d2">Creada el 02/12/2026 · Modificada hace 1 minuto</span>
+                        </div>
+                      </div>
+
+                      <div class="shopping-list-card">
+                        <div class="shopping-list-name" data-i18n="app.shopping.l1">Supermercado</div>
+                        <div class="progress-row">
+                          <div class="progress-track"><div class="progress-fill" style="width: 60%"></div></div>
+                          <span class="progress-text">60% (3/5)</span>
+                        </div>
+                        <div class="shopping-list-date">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                          <span data-i18n="app.shopping.d1">Creada el 02/12/2026 · Modificada hace 2 minutos</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+
+                  <!-- TAB 4: SETTINGS -->
                   <div class="app-panel" data-panel="settings">
-                    <img
-                      class="app-screenshot"
-                      data-screen="settings"
-                      src="./assets/screenshots/cropped/settings-light.jpg"
-                      alt="Casitask Configuración"
-                      loading="lazy"
-                    />
+                    <div class="settings-card">
+                      <div class="settings-card-head">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>
+                        <span data-i18n="app.settings.themeLabel">Tema</span>
+                      </div>
+                      <div class="settings-sub-desc" data-i18n="app.settings.themeDesc">Elegí cómo querés ver Casitask en este dispositivo.</div>
+                      <div class="theme-segmented">
+                        <span class="seg-item">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>
+                          <span data-i18n="app.settings.sys">Sistema</span>
+                        </span>
+                        <span class="seg-item is-active">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                          <span data-i18n="app.settings.light">Claro</span>
+                        </span>
+                        <span class="seg-item">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                          <span data-i18n="app.settings.dark">Oscuro</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="settings-card">
+                      <div class="settings-card-head">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                        <span data-i18n="app.settings.versionTitle">Versión 2026.12.01</span>
+                      </div>
+                      <div class="settings-sub-desc" data-i18n="app.settings.buildNum">Compilación 2</div>
+                      <div class="settings-outline-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+                        <span data-i18n="app.settings.changelogBtn">Ver cambios</span>
+                      </div>
+                    </div>
+
+                    <div class="settings-card">
+                      <div class="settings-card-head">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span data-i18n="app.settings.sessionTitle">Sesión</span>
+                      </div>
+                      <div class="settings-sub-desc" data-i18n="app.settings.signedAs">Ingresaste como</div>
+                      <div class="settings-user-name">Mauro Montenegro</div>
+                      <div class="settings-outline-btn is-danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <span data-i18n="app.settings.signOut">Cerrar sesión</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
