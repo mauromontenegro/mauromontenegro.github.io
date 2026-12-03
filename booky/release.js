@@ -16,17 +16,15 @@ window.BOOKY_RELEASE = {
   apkUrl: "#",
   fileName: "booky-v2026.10.26.apk",
   notesEs: [
-    "Ciclos de lectura y relecturas con historial independiente por cada vuelta.",
-    "Soporte para antologías y libros de relatos con avance por cuento individual.",
-    "Pausa y reanudación de lecturas sin perder tu progreso ni tu racha.",
-    "Copia de seguridad en tu teléfono y respaldo automático con tu cuenta de Google.",
-    "6 temas visuales (Classic, Rose, Lila, Green, Night y Acqua) e idioma ES/EN."
+    "Ciclos de lectura y relecturas: Vuelve a disfrutar de tus libros favoritos iniciando una relectura o reinicia tu progreso actual sin perder tus sesiones ni tu historial previo.",
+    "Antologías y relatos individuales: Organiza libros compuestos por múltiples cuentos o episodios, llevando el avance independiente de cada relato.",
+    "Tus estadísticas siempre protegidas: Tu tiempo de lectura y tus rachas diarias quedan guardadas de forma permanente, incluso si reinicias un libro o cambias de edición.",
+    "Pausa y reanudación de libros: Tómate un respiro de cualquier lectura sin perder tu progreso ni alterar tus estadísticas. Encuentra tus libros pausados en la página de inicio y retómalos cuando quieras."
   ],
   notesEn: [
-    "Reading cycles and rereads with independent history per cycle.",
-    "Support for anthologies and short-story collections with per-story progress.",
-    "Pause and resume books without losing your progress or reading streak.",
-    "On-device backup copy and automatic sync with your Google account.",
-    "6 visual themes (Classic, Rose, Lila, Green, Night, and Acqua) in ES/EN."
+    "Reading cycles and rereads: Enjoy your favorite books again by starting a reread or resetting your current progress without losing past sessions or history.",
+    "Anthologies and individual stories: Organize books composed of multiple short stories or episodes, tracking each story's progress individually.",
+    "Your stats always protected: Your reading time and daily streaks are permanently saved, even if you reset a book or switch editions.",
+    "Pause and resume books: Take a break from any reading without losing your progress or altering your stats. Find your paused books on the home page and pick them up whenever you're ready."
   ]
 };
