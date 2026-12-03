@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booky — Tu compañero de lectura</title>
+  <meta name="description"
+    content="Booky es una app Android para seguir tus lecturas físicas, digitales y audiolibros, armar colecciones e itinerarios y desbloquear logros. Funciona sin internet y sincroniza con Google Drive cuando querés." />
+  <meta property="og:title" content="Booky — Your personal reading companion" />
+  <meta property="og:description"
+    content="Seguí tus lecturas, rachas, colecciones, itinerarios y logros desde tu teléfono, con búsqueda online opcional y respaldo en Google Drive." />
+  <meta property="og:image" content="https://mauromontenegro.github.io/booky/assets/icon.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./preview.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/icon.png" alt="Booky" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">Booky</span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Page controls">
+        <a href="#features" class="nav-link-text" data-i18n="nav.features">Funciones</a>
+        <a href="#sync" class="nav-link-text" data-i18n="nav.sync">Offline y nube</a>
+        <a href="#download" class="nav-link-text" data-i18n="nav.download">Descargar</a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Focused 4-element editorial stack -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" data-i18n="hero.eyebrow">Tu compañero de lectura</span>
+          <h1 class="hero-title" data-i18n="hero.title">
+            Tu biblioteca, <em>cada página</em> a tu ritmo.
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Registrá y seguí el progreso de tus libros físicos, digitales y audiolibros sin depender de internet. Cuando estés conectado, buscá títulos y sincronizá tu progreso con Google Drive.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#download" class="btn btn-primary" id="heroDownloadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.ctaPrimary">Descargar APK</span>
+            </a>
+            <a href="#install-guide" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
+              Cómo instalar
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Android Phone + 6-Theme Switcher -->
+        <div class="hero-preview">
+          <div class="phone-device" aria-label="Interactive Booky Android preview">
+            <div class="phone-btn-vol-up" aria-hidden="true"></div>
+            <div class="phone-btn-vol-down" aria-hidden="true"></div>
+            <div class="phone-btn-power" aria-hidden="true"></div>
+
+            <div class="phone-bezel">
+              <div class="phone-screen" id="phoneScreen" data-phone-theme="Classic">
+                <div class="android-statusbar">
+                  <span class="status-time tabular">9:41</span>
+                  <span class="phone-camera" aria-hidden="true"></span>
+                  <div class="status-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                      <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect width="16" height="10" x="2" y="7" rx="2"></rect>
+                      <line x1="22" x2="22" y1="11" y2="13"></line>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="app-screen-header" id="appScreenHeader" hidden>
+                  <div class="app-header-left">
+                    <img src="./assets/icon.png" alt="" class="app-header-logo" id="appHeaderLogo" width="30" height="30" />
+                    <div class="app-header-plate" id="appHeaderPlate" hidden></div>
+                    <span class="app-header-title" id="appHeaderTitle">Booky</span>
+                  </div>
+                </div>
+
+                <div class="app-viewport" id="appViewport">
+                  <!-- TAB 1: HOME (Faithful to 01-Inicio.jpeg) -->
+                  <div class="app-panel is-active" data-panel="home">
+                    <!-- Top Greeting Row -->
+                    <div class="home-topbar">
+                      <div class="home-user">
+                        <img src="./assets/avatar-zorro.png" alt="" class="home-avatar" width="32" height="32" />
+                        <span class="home-greeting" data-i18n="app.home.greeting">Hola, Mauro</span>
+                      </div>
+                      <div class="home-top-actions">
+                        <span class="home-sync-btn" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                            <path d="m9 15 2 2 4-4"></path>
+                          </svg>
+                        </span>
+                        <span class="home-streak-pill tabular">
+                          <img src="./assets/fire-flame.png" alt="" width="13" height="13" />
+                          <span>12</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Featured Currently Reading Card -->
+                    <div class="featured-read-card">
+                      <div class="featured-read-top">
+                        <div class="featured-cover">
+                          <img src="./assets/covers/camino.jpg" alt="El camino de los reyes" />
+                        </div>
+                        <div class="featured-info">
+                          <div class="featured-title-row">
+                            <span class="featured-title">El camino de los reyes</span>
+                            <span class="featured-fmt-badge" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>
+                            </span>
+                          </div>
+                          <div class="featured-author">Brandon Sanderson</div>
+                          <div class="featured-progress tabular" data-i18n="app.home.featuredProg">Página 340 de 1248 · Cap. 24 de 89</div>
+                          <div class="featured-last" data-i18n="app.home.featuredLast">Tu última lectura fue ayer</div>
+                        </div>
+                      </div>
+                      <div class="featured-cta" data-i18n="app.home.continueBtn">Seguir leyendo</div>
+                    </div>
+
+                    <!-- Section: En curso (2) -->
+                    <div class="carousel-sec">
+                      <div class="carousel-head">
+                        <span class="carousel-title" data-i18n="app.home.inProgress">En curso</span>
+                        <span class="carousel-count tabular">2</span>
+                      </div>
+                      <div class="cover-carousel">
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/camino.jpg" alt="El camino de los reyes" />
+                            <div class="cover-badges">
+                              <span class="c-badge is-reading">📖</span>
+                              <span class="c-badge is-dark">📱</span>
+                            </div>
+                          </div>
+                          <span class="cover-label">El camino de los re...</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/dune.jpg" alt="Dune" />
+                            <div class="cover-badges">
+                              <span class="c-badge is-reading">📖</span>
+                              <span class="c-badge is-dark">🎧</span>
+                            </div>
+                          </div>
+                          <span class="cover-label">Dune</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Section: Mis libros (18) -->
+                    <div class="carousel-sec">
+                      <div class="carousel-head">
+                        <span class="carousel-title" data-i18n="app.home.myBooks">Mis libros</span>
+                        <span class="carousel-count tabular">18</span>
+                      </div>
+                      <div class="cover-carousel">
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/camino.jpg" alt="El camino de los reyes" />
+                            <div class="cover-badges">
+                              <span class="c-badge is-reading">📖</span>
+                              <span class="c-badge is-dark">📱</span>
+                            </div>
+                          </div>
+                          <span class="cover-label">El camino de los re...</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/aleph.jpg" alt="El Aleph" />
+                            <div class="cover-badges">
+                              <span class="c-badge is-done">🏆</span>
+                              <span class="c-badge is-dark">📖</span>
+                            </div>
+                          </div>
+                          <span class="cover-label">El Aleph</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/hailmary.jpg" alt="Project Hail Mary" />
+                            <div class="cover-badges">
+                              <span class="c-badge is-done">🏆</span>
+                              <span class="c-badge is-dark">🎧</span>
+                            </div>
+                          </div>
+                          <span class="cover-label">Project Hail Mary</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Section: Colecciones (6) -->
+                    <div class="carousel-sec">
+                      <div class="carousel-head">
+                        <span class="carousel-title" data-i18n="app.home.collections">Colecciones</span>
+                        <span class="carousel-count tabular">6</span>
+                      </div>
+                      <div class="cover-carousel">
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/mistborn.jpg" alt="Nacidos de la bruma" />
+                            <div class="cover-badges"><span class="c-badge is-dark">3</span></div>
+                          </div>
+                          <span class="cover-label">Nacidos de la bru...</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/camino.jpg" alt="El Archivo de las Tormentas" />
+                            <div class="cover-badges"><span class="c-badge is-dark">4</span></div>
+                          </div>
+                          <span class="cover-label">El Archivo de las T...</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/escuadron.jpg" alt="Saga Escuadrón" />
+                            <div class="cover-badges"><span class="c-badge is-dark">5</span></div>
+                          </div>
+                          <span class="cover-label">Saga Escuadrón</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Section: Itinerarios de lectura (1) -->
+                    <div class="carousel-sec">
+                      <div class="carousel-head">
+                        <span class="carousel-title" data-i18n="app.home.itineraries">Itinerarios de lectura</span>
+                        <span class="carousel-count tabular">1</span>
+                      </div>
+                      <div class="cover-carousel">
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/mistborn.jpg" alt="Cosmere" />
+                            <div class="cover-badges"><span class="c-badge is-dark">8</span></div>
+                          </div>
+                          <span class="cover-label">Cosmere</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Section: En tu lista de deseos (6) -->
+                    <div class="carousel-sec">
+                      <div class="carousel-head">
+                        <span class="carousel-title" data-i18n="app.home.wishlist">En tu lista de deseos</span>
+                        <span class="carousel-count tabular">6</span>
+                      </div>
+                      <div class="cover-carousel">
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/rayuela.jpg" alt="Rayuela" />
+                            <div class="cover-badges"><span class="c-badge is-wish">♥</span></div>
+                          </div>
+                          <span class="cover-label">Rayuela</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/1984.jpg" alt="1984" />
+                            <div class="cover-badges"><span class="c-badge is-wish">♥</span></div>
+                          </div>
+                          <span class="cover-label">1984</span>
+                        </div>
+                        <div class="cover-tile">
+                          <div class="cover-art">
+                            <img src="./assets/covers/dune.jpg" alt="Dune" />
+                            <div class="cover-badges"><span class="c-badge is-wish">♥</span></div>
+                          </div>
+                          <span class="cover-label">Dune</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAB 2: SEARCH (Faithful to 02-Buscar.jpeg) -->
+                  <div class="app-panel" data-panel="search">
+                    <div class="search-pill-bar">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                      </svg>
+                      <span class="search-pill-text" data-i18n="app.search.placeholder">Buscar por título o ISBN</span>
+                      <div class="search-pill-actions" aria-hidden="true">
+                        <span class="search-icon-btn">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+                        </span>
+                        <span class="search-icon-btn">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="search-section-label" data-i18n="app.search.libraryTitle">En tu biblioteca (24)</div>
+
+                    <div class="search-cards-stack">
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/camino.jpg" alt="El camino de los reyes" />
+                          <span class="s-badge is-reading">📖</span>
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">El camino de los reyes</div>
+                          <div class="search-item-author">Brandon Sanderson</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill" data-i18n="app.search.gFantasy">Fantasía</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/hailmary.jpg" alt="Project Hail Mary" />
+                          <span class="s-badge is-done">🏆</span>
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">Project Hail Mary</div>
+                          <div class="search-item-author">Andy Weir</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill" data-i18n="app.search.gScifi">Ciencia Ficción</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/mistborn.jpg" alt="El Imperio Final" />
+                          <span class="s-badge is-done">🏆</span>
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">El Imperio Final</div>
+                          <div class="search-item-author">Brandon Sanderson</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill" data-i18n="app.search.gFiction">Ficción</span>
+                            <span class="search-genre-pill" data-i18n="app.search.gFantasy">Fantasía</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/escuadron.jpg" alt="Escuadrón" />
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">Escuadrón</div>
+                          <div class="search-item-author">Brandon Sanderson</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill" data-i18n="app.search.gScifi">Ciencia Ficción</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/rayuela.jpg" alt="Rayuela" />
+                          <span class="s-badge is-wish">♥</span>
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">Rayuela</div>
+                          <div class="search-item-author">Julio Cortázar</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill" data-i18n="app.search.gNovel">Novela</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="search-section-label" data-i18n="app.search.collectionsTitle">Colecciones (6)</div>
+
+                    <div class="search-cards-stack">
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/mistborn.jpg" alt="Nacidos de la Bruma" />
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">Nacidos de la Bruma (Era 1)</div>
+                          <div class="search-item-author" data-i18n="app.search.books3">3 libros</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill tabular">100%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="search-item-card">
+                        <div class="search-item-cover">
+                          <img src="./assets/covers/escuadron.jpg" alt="Saga Escuadrón" />
+                        </div>
+                        <div class="search-item-body">
+                          <div class="search-item-title">Saga Escuadrón</div>
+                          <div class="search-item-author" data-i18n="app.search.books5">5 libros</div>
+                          <div class="search-genre-pills">
+                            <span class="search-genre-pill tabular">60%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAB 3: STATS (Faithful to 03-Estadísticas.jpeg) -->
+                  <div class="app-panel" data-panel="stats">
+                    <div class="stats-pill-header">
+                      <div class="stats-pill-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M3 3v18h18"></path>
+                          <path d="M18 17V9"></path>
+                          <path d="M13 17V5"></path>
+                          <path d="M8 17v-3"></path>
+                        </svg>
+                        <span data-i18n="app.stats.screenTitle">Estadísticas</span>
+                      </div>
+                      <span class="stats-share-btn" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <circle cx="18" cy="5" r="3"></circle>
+                          <circle cx="6" cy="12" r="3"></circle>
+                          <circle cx="18" cy="19" r="3"></circle>
+                          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                      </span>
+                    </div>
+
+                    <div class="stats-sec-title" data-i18n="app.stats.generalTitle">Actividad general</div>
+
+                    <div class="stat-hero-plum">
+                      <div class="stat-card-top">
+                        <span class="stat-mini-icon">📖</span>
+                        <span data-i18n="app.stats.pagesToday">Páginas leídas hoy</span>
+                      </div>
+                      <div class="stat-big-num tabular">34</div>
+                    </div>
+
+                    <div class="stat-duo-grid">
+                      <div class="stat-color-card is-orange">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon"><img src="./assets/fire-flame.png" alt="" width="11" height="11" /></span>
+                          <span data-i18n="app.stats.kStreak">Racha actual</span>
+                        </div>
+                        <div class="stat-med-num tabular" data-i18n="app.stats.streakVal">12 días</div>
+                      </div>
+                      <div class="stat-color-card is-gold">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon"><img src="./assets/trophy.png" alt="" width="11" height="11" /></span>
+                          <span data-i18n="app.stats.kBest">Mejor racha</span>
+                        </div>
+                        <div class="stat-med-num tabular" data-i18n="app.stats.bestVal">21 días</div>
+                      </div>
+                    </div>
+
+                    <!-- Achievements Gradient Card -->
+                    <div class="stat-ach-banner">
+                      <div class="stat-ach-top">
+                        <div class="stat-ach-left">
+                          <img src="./assets/trophy.png" alt="" width="24" height="24" />
+                          <div>
+                            <div class="stat-ach-heading" data-i18n="app.stats.achTitle">Logros</div>
+                            <div class="stat-ach-sub" data-i18n="app.stats.achSub">18 de 22 logros obtenidos</div>
+                          </div>
+                        </div>
+                        <span class="stat-ach-new" data-i18n="app.stats.achNew">4 nuevos</span>
+                      </div>
+                      <div class="stat-ach-bar-row tabular">
+                        <div class="stat-ach-track"><div class="stat-ach-fill" style="width: 82%"></div></div>
+                        <span>82%</span>
+                      </div>
+                      <div class="stat-ach-btn" data-i18n="app.stats.viewAch">Ver logros</div>
+                    </div>
+
+                    <!-- En curso forecast -->
+                    <div class="stats-sec-title" data-i18n="app.home.inProgress">En curso</div>
+                    <div class="stat-forecast-card">
+                      <div class="stat-forecast-top">
+                        <img src="./assets/covers/camino.jpg" alt="El camino de los reyes" class="stat-forecast-cover" />
+                        <div class="stat-forecast-info">
+                          <div class="featured-title">El camino de los reyes</div>
+                          <div class="featured-author">Brandon Sanderson</div>
+                          <div class="featured-progress tabular" data-i18n="app.home.featuredProg">Página 340 de 1248 · Cap. 24 de 89</div>
+                          <div class="stat-forecast-bar-row tabular">
+                            <div class="stat-forecast-track"><div class="stat-forecast-fill" style="width: 27%"></div></div>
+                            <span>27%</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="stat-forecast-note" data-i18n="app.stats.forecastNote">🔥 Al ritmo actual, podrías terminar este libro en 49 días</div>
+                    </div>
+
+                    <!-- Resumen del período -->
+                    <div class="stats-sec-title" data-i18n="app.stats.periodTitle">Resumen del período</div>
+                    <div class="stats-period-pills">
+                      <span class="stats-period-pill" data-i18n="app.stats.r7d">Últimos 7 días</span>
+                      <span class="stats-period-pill is-active" data-i18n="app.stats.r30d">Últimos 30 días</span>
+                      <span class="stats-period-pill" data-i18n="app.stats.rMonth">Por mes</span>
+                    </div>
+
+                    <div class="stat-color-card is-blue">
+                      <div class="stat-card-top">
+                        <span class="stat-mini-icon">📚</span>
+                        <span data-i18n="app.stats.pagesPeriod">Páginas leídas</span>
+                      </div>
+                      <div class="stat-big-num tabular">837</div>
+                    </div>
+
+                    <div class="stat-duo-grid">
+                      <div class="stat-color-card is-teal">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">🚀</span>
+                          <span data-i18n="app.stats.added">Libros añadidos</span>
+                        </div>
+                        <div class="stat-med-num tabular">2</div>
+                      </div>
+                      <div class="stat-color-card is-green">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">✨</span>
+                          <span data-i18n="app.stats.finished">Libros terminados</span>
+                        </div>
+                        <div class="stat-med-num tabular">1</div>
+                      </div>
+                    </div>
+
+                    <div class="stat-color-card is-orange">
+                      <div class="stat-card-top">
+                        <span class="stat-mini-icon">☀️</span>
+                        <span data-i18n="app.stats.ritualTitle">Ritual vespertino</span>
+                      </div>
+                      <div class="stat-ritual-desc" data-i18n="app.stats.ritualDesc">
+                        De acuerdo a tus sesiones registradas en este período, la tarde es tu momento preferido para leer.
+                      </div>
+                    </div>
+
+                    <!-- Sesiones de lectura 2x2 -->
+                    <div class="stats-sec-title" data-i18n="app.stats.sessionsTitle">Sesiones de lectura</div>
+                    <div class="stat-duo-grid">
+                      <div class="stat-color-card is-purple">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">🗂️</span>
+                          <span data-i18n="app.stats.sTotal">Sesiones totales</span>
+                        </div>
+                        <div class="stat-med-num tabular">47</div>
+                      </div>
+                      <div class="stat-color-card is-deep-teal">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">📖</span>
+                          <span data-i18n="app.stats.sPages">Páginas por sesión</span>
+                        </div>
+                        <div class="stat-med-num tabular">18</div>
+                      </div>
+                      <div class="stat-color-card is-blue">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">⏱️</span>
+                          <span data-i18n="app.stats.sTime">* Tiempo de lectura</span>
+                        </div>
+                        <div class="stat-med-num tabular">18h 34m</div>
+                      </div>
+                      <div class="stat-color-card is-bronze">
+                        <div class="stat-card-top">
+                          <span class="stat-mini-icon">📊</span>
+                          <span data-i18n="app.stats.sAvg">* Promedio por sesión</span>
+                        </div>
+                        <div class="stat-med-num tabular">24m</div>
+                      </div>
+                    </div>
+
+                    <div class="stat-footnote" data-i18n="app.stats.sFootnote">
+                      * Solo consideran sesiones de lectura con tiempo registrado.
+                    </div>
+
+                    <!-- Dark Heatmap Card -->
+                    <div class="stat-heatmap-card">
+                      <div class="stat-heatmap-head">
+                        <img src="./assets/fire-flame.png" alt="" width="13" height="13" />
+                        <span data-i18n="app.stats.heatmapTitle">Actividad diaria</span>
+                      </div>
+                      <div class="heatmap-grid" aria-hidden="true">
+                        <span class="hm-cell l1"></span><span class="hm-cell l0"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l3"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l1"></span>
+                        <span class="hm-cell l4"></span><span class="hm-cell l3"></span><span class="hm-cell l2"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l2"></span>
+                        <span class="hm-cell l3"></span><span class="hm-cell l4"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3 is-today"></span>
+                      </div>
+                      <div class="stat-heatmap-summary" data-i18n="app.stats.heatmapSummary">
+                        837 páginas leídas en el período seleccionado (promedio: 28 págs/día)
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAB 4: SETTINGS (Faithful to 04-Configuración.jpeg) -->
+                  <div class="app-panel" data-panel="settings">
+                    <div class="stats-pill-header">
+                      <div class="stats-pill-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path
+                            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                          </path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span data-i18n="app.settings.screenTitle">Configuración</span>
+                      </div>
+                    </div>
+
+                    <!-- Card 1: Perfil -->
+                    <div class="set-card">
+                      <div class="set-card-head-row">
+                        <span class="set-card-title" data-i18n="app.settings.profileTitle">Perfil</span>
+                        <span class="set-edit-btn" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+                        </span>
+                      </div>
+                      <div class="set-avatar-wrap">
+                        <img src="./assets/avatar-zorro.png" alt="" class="set-avatar" width="56" height="56" />
+                        <span class="set-user-name">Mauro</span>
+                      </div>
+                      <div class="set-profile-meta">
+                        <div class="set-meta-box">
+                          <span class="set-meta-lbl" data-i18n="app.settings.appearanceLbl">APARIENCIA</span>
+                          <span class="set-meta-val">
+                            <span class="set-theme-dot"></span>
+                            <span id="phoneThemeName" data-i18n="theme.classic">Clásico</span>
+                          </span>
+                        </div>
+                        <div class="set-meta-box">
+                          <span class="set-meta-lbl" data-i18n="app.settings.langLbl">IDIOMA</span>
+                          <span class="set-meta-val" data-i18n="app.settings.langVal">Español</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Card 2: Ayuda y recorrido -->
+                    <div class="set-card">
+                      <div class="set-card-title" data-i18n="app.settings.helpTitle">Ayuda y recorrido</div>
+                      <div class="set-card-desc" data-i18n="app.settings.helpDesc">Repasa las funciones principales de Booky cuando lo necesites.</div>
+                      <div class="set-btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>
+                        <span data-i18n="app.settings.tourBtn">Ver recorrido</span>
+                      </div>
+                    </div>
+
+                    <!-- Card 3: Cuenta y sincronización -->
+                    <div class="set-card">
+                      <div class="set-card-title" data-i18n="app.settings.accountTitle">Cuenta y sincronización</div>
+                      <div class="set-card-desc">mauro@ejemplo.com</div>
+                      <div class="set-inner-box">
+                        <div class="set-sync-ok">
+                          <span class="set-check-dot">✓</span>
+                          <span data-i18n="app.settings.syncOk">Sincronización correcta</span>
+                        </div>
+                        <div class="set-sync-time" data-i18n="app.settings.syncTime">Última sincronización: 03 dic, 9:25</div>
+                      </div>
+                      <div class="set-action-row">
+                        <div class="set-btn-primary is-grow">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+                          <span data-i18n="app.settings.syncNow">Sincronizar ahora</span>
+                        </div>
+                        <span class="set-circle-btn" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+                        </span>
+                        <span class="set-circle-btn is-danger" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Card 4: Archivos -->
+                    <div class="set-card">
+                      <div class="set-card-title" data-i18n="app.settings.filesTitle">Archivos</div>
+                      <div class="set-card-desc" data-i18n="app.settings.filesDesc">Locales o subidos en la nube.</div>
+                      <div class="set-inner-box">
+                        <div class="set-files-total tabular" data-i18n="app.settings.filesTotal">6 archivos (2.4 MB en total)</div>
+                        <div class="set-files-pills">
+                          <span class="set-pill" data-i18n="app.settings.filesCloud">6 en la nube</span>
+                          <span class="set-pill" data-i18n="app.settings.filesLocal">0 solo locales</span>
+                        </div>
+                      </div>
+                      <div class="set-btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>
+                        <span data-i18n="app.settings.manageFiles">Gestionar almacenamiento</span>
+                      </div>
+                    </div>
+
+                    <!-- Card 5: Datos y respaldo -->
+                    <div class="set-card">
+                      <div class="set-card-title" data-i18n="app.settings.backupTitle">Datos y respaldo</div>
+                      <div class="set-card-desc" data-i18n="app.settings.backupDesc">Exporta tu biblioteca para migrarla a otro dispositivo o importa un respaldo anterior.</div>
+                      <div class="set-btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        <span data-i18n="app.settings.exportBtn">Exportar datos</span>
+                      </div>
+                      <div class="set-btn-light">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+                        <span data-i18n="app.settings.importBtn">Importar datos</span>
+                      </div>
+                    </div>
+
+                    <!-- Card 6: Versión -->
+                    <div class="set-card">
+                      <div class="set-card-title" data-i18n="app.settings.versionTitle">Versión</div>
+                      <div class="set-card-desc tabular" id="phoneVersionBadge">v2026.10.26</div>
+                      <div class="set-btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+                        <span data-i18n="app.settings.changesBtn">Ver cambios</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Action Button on Home -->
+                <div class="phone-fab" id="phoneFab" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </div>
+
+                <div class="app-tabbar" role="tablist" aria-label="App sections">
+                  <button type="button" class="app-tab is-active" data-tab="home" role="tab" aria-selected="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span data-i18n="preview.tabHome">Inicio</span>
+                  </button>
+                  <button type="button" class="app-tab" data-tab="search" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span data-i18n="preview.tabSearch">Buscar</span>
+                  </button>
+                  <button type="button" class="app-tab" data-tab="stats" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M3 3v18h18"></path>
+                      <path d="M18 17V9"></path>
+                      <path d="M13 17V5"></path>
+                      <path d="M8 17v-3"></path>
+                    </svg>
+                    <span class="app-tab-dot" aria-hidden="true"></span>
+                    <span data-i18n="preview.tabStats">Estadísticas</span>
+                  </button>
+                  <button type="button" class="app-tab" data-tab="settings" role="tab" aria-selected="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path
+                        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                      </path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span data-i18n="preview.tabSettings">Configuración</span>
+                  </button>
+                </div>
+
+                <div class="android-gesture-bar" aria-hidden="true">
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 6-Theme Swatch Bar + Connected Caption -->
+          <div class="preview-footer">
+            <div class="hero-theme-bar" role="group" aria-label="Booky color palettes">
+              <button type="button" class="hero-theme-chip is-active" data-pick-theme="Classic">
+                <span class="swatch-dot" style="background:#85586F"></span><span data-i18n="theme.classic">Clásico</span>
+              </button>
+              <button type="button" class="hero-theme-chip" data-pick-theme="Rose">
+                <span class="swatch-dot" style="background:#e86c9e"></span>Rose
+              </button>
+              <button type="button" class="hero-theme-chip" data-pick-theme="Lila">
+                <span class="swatch-dot" style="background:#9b6ab6"></span>Lila
+              </button>
+              <button type="button" class="hero-theme-chip" data-pick-theme="Green">
+                <span class="swatch-dot" style="background:#679472"></span><span data-i18n="theme.forest">Bosque</span>
+              </button>
+              <button type="button" class="hero-theme-chip" data-pick-theme="Night">
+                <span class="swatch-dot" style="background:#313343"></span><span data-i18n="theme.midnight">Medianoche</span>
+              </button>
+              <button type="button" class="hero-theme-chip" data-pick-theme="Acqua">
+                <span class="swatch-dot" style="background:#93BFC7"></span>Acqua
+              </button>
+            </div>
+
+            <p class="preview-caption" data-i18n="preview.caption">
+              Vista previa interactiva: navegá por las pestañas del teléfono y probá los 6 temas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features: 6-Card Structured Bento (1 / 2-3-4 / 5-6) -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header section-header-wide" data-reveal>
+          <span class="section-kicker" data-i18n="features.kicker">Pensada para lectores</span>
+          <h2 class="section-title" data-i18n="features.title">Todo lo que acompaña tu lectura</h2>
+          <p class="section-desc section-desc-wide" data-i18n="features.subtitle">
+            Desde un libro en papel hasta un audiolibro: registrá cada avance de la forma que te resulte más natural.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 (Full row): Multi-format -->
+          <article class="bento-card bento-span-6 bento-row-card" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-plum">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f1Title">Físico, digital, audiolibros y antologías</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f1Desc">
+                Llevá tu avance por páginas, porcentaje, capítulos o minutos de audio. Si leés libros de cuentos, podés marcar relato por relato.
+              </p>
+            </div>
+            <div class="format-spec-strip" aria-hidden="true">
+              <div class="format-spec-item">
+                <span class="format-spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </span>
+                <div>
+                  <strong data-i18n="bento.fPhysTitle">Físico</strong>
+                  <span data-i18n="bento.fPhysDesc">Páginas leídas</span>
+                </div>
+              </div>
+              <div class="format-spec-item">
+                <span class="format-spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"></rect><path d="M12 18h.01"></path></svg>
+                </span>
+                <div>
+                  <strong data-i18n="bento.fDigTitle">Digital</strong>
+                  <span data-i18n="bento.fDigDesc">Porcentaje o capítulos</span>
+                </div>
+              </div>
+              <div class="format-spec-item">
+                <span class="format-spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>
+                </span>
+                <div>
+                  <strong data-i18n="bento.fAudTitle">Audiolibro</strong>
+                  <span data-i18n="bento.fAudDesc">Horas y minutos</span>
+                </div>
+              </div>
+              <div class="format-spec-item">
+                <span class="format-spec-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>
+                </span>
+                <div>
+                  <strong data-i18n="bento.fAnthTitle">Antologías</strong>
+                  <span data-i18n="bento.fAnthDesc">Relato por relato</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (Row 2, col 1): Reading Cycles -->
+          <article class="bento-card bento-span-2" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-series">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f2Title">Ciclos y relecturas</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f2Desc">
+                Pausá un libro cuando lo necesites o volvé a leer tus favoritos. Cada vuelta guarda su propio historial de sesiones y notas sin borrar los anteriores.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 (Row 2, col 2): Collections & Itineraries -->
+          <article class="bento-card bento-span-2" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-warm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m16 6 4 14"></path>
+                    <path d="M12 6v14"></path>
+                    <path d="M8 8v12"></path>
+                    <path d="M4 4v16"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f3Title">Colecciones e itinerarios</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f3Desc">
+                Agrupá libros por tema en colecciones o armá itinerarios paso a paso para tus próximas metas, siguiendo tu progreso hasta completarlos todos.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 (Row 2, col 3): Reading Mode (Stopwatch / Timer) -->
+          <article class="bento-card bento-span-2" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-sage">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="13" r="8"></circle>
+                    <path d="M12 9v4l2 2"></path>
+                    <path d="M5 3 2 6"></path>
+                    <path d="m22 6-3-3"></path>
+                    <path d="M10 2h4"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f4Title">Modo lectura con temporizador</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f4Desc">
+                Iniciá un cronómetro libre o fijá un temporizador para cada sesión. Aprovechá tus ratos disponibles y convertí la lectura en un hábito diario.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 5 (Row 3, left half): Gamification — Streaks & Tiered Achievements -->
+          <article class="bento-card bento-span-3" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-warm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f5Title">Rachas diarias y logros</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f5Desc">
+                Sostené tu racha leyendo cada día y desbloqueá logros por distintas acciones en tu biblioteca, con medallas que suben de nivel a medida que avanzás.
+              </p>
+            </div>
+            <div class="bento-footer-row" aria-hidden="true">
+              <div class="bento-reward-strip">
+                <div class="reward-pair">
+                  <img src="./assets/fire-flame.png" alt="" width="28" height="28" />
+                  <div class="reward-text">
+                    <strong data-i18n="bento.streakTitle">Racha diaria</strong>
+                    <span data-i18n="bento.streakSub">Seguí tu constancia día a día</span>
+                  </div>
+                </div>
+                <div class="reward-pair">
+                  <img src="./assets/trophy.png" alt="" width="28" height="28" />
+                  <div class="reward-text">
+                    <strong data-i18n="bento.achTitle">Logros por niveles</strong>
+                    <span data-i18n="bento.achSub">Desbloqueables en cada meta</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 (Row 3, right half): Shareable Summaries -->
+          <article class="bento-card bento-span-3" data-reveal>
+            <div class="bento-top">
+              <div class="bento-icon-row">
+                <div class="icon-plate plate-plum">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                </div>
+                <h3 class="bento-title" data-i18n="features.f6Title">Resúmenes para compartir</h3>
+              </div>
+              <p class="bento-desc" data-i18n="features.f6Desc">
+                Generá imágenes con tus estadísticas generales o celebrá al finalizar un libro, audiolibro, colección o itinerario con sus métricas particulares.
+              </p>
+            </div>
+            <div class="bento-footer-row share-scope-grid" aria-hidden="true">
+              <div class="share-scope-item">
+                <strong data-i18n="bento.share1">Estadísticas generales</strong>
+                <span data-i18n="bento.share1Sub">Páginas, horas y rachas</span>
+              </div>
+              <div class="share-scope-item">
+                <strong data-i18n="bento.share2">Libros y audiolibros</strong>
+                <span data-i18n="bento.share2Sub">Resumen al finalizar</span>
+              </div>
+              <div class="share-scope-item">
+                <strong data-i18n="bento.share3">Colecciones</strong>
+                <span data-i18n="bento.share3Sub">Métricas del grupo</span>
+              </div>
+              <div class="share-scope-item">
+                <strong data-i18n="bento.share4">Itinerarios</strong>
+                <span data-i18n="bento.share4Sub">Balance de la ruta</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline & Cloud Sync + Personalization Band -->
+    <section id="sync" class="section">
+      <div class="container">
+        <div class="section-header section-header-wide" data-reveal>
+          <span class="section-kicker" data-i18n="sync.kicker">Sin conexión y en la nube</span>
+          <h2 class="section-title" data-i18n="sync.title">Tus libros siempre disponibles, con o sin internet</h2>
+          <p class="section-desc section-desc-wide" data-i18n="sync.subtitle">
+            Tu biblioteca se guarda en tu teléfono para leer sin conexión. Con internet podés buscar y autocompletar libros al instante; y si asociás tu cuenta de Google, activás el respaldo en la nube y la sincronización entre dispositivos.
+          </p>
+        </div>
+
+        <div class="sync-columns" data-reveal>
+          <article class="sync-col-card">
+            <div class="bento-icon-row">
+              <span class="icon-plate plate-plum" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </span>
+              <h3 class="sync-col-title" data-i18n="sync.p1Title">Usala sin conexión</h3>
+            </div>
+            <p class="sync-col-desc" data-i18n="sync.p1Desc">
+              Cargá libros a mano, registrá sesiones, consultá tus estadísticas y exportá una copia de seguridad directa en tu dispositivo.
+            </p>
+          </article>
+
+          <article class="sync-col-card">
+            <div class="bento-icon-row">
+              <span class="icon-plate plate-warm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                  <line x1="7" y1="12" x2="17" y2="12"></line>
+                </svg>
+              </span>
+              <h3 class="sync-col-title" data-i18n="sync.p2Title">Búsqueda y autocompletado online</h3>
+            </div>
+            <p class="sync-col-desc" data-i18n="sync.p2Desc">
+              Con internet podés buscar por título o autor, o escanear el código de barras del libro para completar portada y sinopsis al instante.
+            </p>
+          </article>
+
+          <article class="sync-col-card">
+            <div class="bento-icon-row">
+              <span class="icon-plate plate-sage" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                </svg>
+              </span>
+              <h3 class="sync-col-title" data-i18n="sync.p3Title">Cuenta de Google y sincronización</h3>
+            </div>
+            <p class="sync-col-desc" data-i18n="sync.p3Desc">
+              Asociá tu cuenta de Google para respaldar tus datos y portadas en Google Drive y mantener tu biblioteca sincronizada entre dispositivos.
+            </p>
+          </article>
+        </div>
+
+        <div class="personalize-band" data-reveal>
+          <div class="personalize-copy">
+            <span class="section-kicker" data-i18n="pers.kicker">A tu medida</span>
+            <h3 class="personalize-title" data-i18n="pers.title">Personalizá tu espacio de lectura</h3>
+            <p class="personalize-desc" data-i18n="pers.desc">
+              Elegí un avatar ilustrado para tu perfil, cambiá entre 6 paletas de color según tu momento del día y usá Booky en español o inglés.
+            </p>
+          </div>
+
+          <div class="reader-card-showcase">
+            <div class="reader-profile">
+              <img src="./assets/avatar-zorro.png" alt="Zorro erudito avatar" width="56" height="56" />
+              <div>
+                <div class="reader-profile-name" data-i18n="sync.cardTitle">Tu perfil lector</div>
+                <div class="reader-profile-sub" data-i18n="sync.cardSub">Temas visuales, avatares e idioma configurables desde Ajustes.</div>
+              </div>
+            </div>
+            <div class="reader-stats-row">
+              <div class="reader-stat-item">
+                <span class="reader-stat-val tabular">6</span>
+                <span class="reader-stat-lbl" data-i18n="sync.statThemes">Paletas de color</span>
+              </div>
+              <div class="reader-stat-item">
+                <span class="reader-stat-val tabular">5</span>
+                <span class="reader-stat-lbl" data-i18n="sync.statAvatars">Avatares ilustrados</span>
+              </div>
+              <div class="reader-stat-item">
+                <span class="reader-stat-val" data-i18n="sync.statLangsVal">Español o inglés</span>
+                <span class="reader-stat-lbl" data-i18n="sync.statLangs">Idioma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Release Notes -->
+    <section id="download" class="section section-alt">
+      <div class="container download-layout">
+        <div class="release-card" data-reveal>
+          <span class="release-ribbon" id="releaseVersionBadge">v2026.10.26</span>
+          <div class="release-header">
+            <div class="release-brand">
+              <img src="./assets/icon.png" alt="Booky" width="48" height="48" class="release-icon" />
+              <div>
+                <h2 class="release-title" data-i18n="download.title">Booky para Android</h2>
+                <p class="release-package" id="releasePackage">com.mmontenegro.Booky</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-actions">
+            <a href="#" class="btn btn-primary btn-full" id="downloadApkBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="downloadBtnText" data-i18n="download.cta">Descargar APK (v2026.10.26)</span>
+            </a>
+            <p class="release-status-note" id="releaseStatusNote" hidden></p>
+          </div>
+
+          <div class="release-specs">
+            <div class="spec-box">
+              <span class="spec-label" data-i18n="download.dateLabel">Fecha</span>
+              <span class="spec-value tabular" id="releaseDate">2026-10-26</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label" data-i18n="download.sizeLabel">Peso</span>
+              <span class="spec-value tabular" id="releaseSize">—</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label" data-i18n="download.minLabel">Sistema</span>
+              <span class="spec-value tabular" id="releaseAndroid">Android 8.0+</span>
+            </div>
+          </div>
+
+          <div class="changelog">
+            <h3 class="changelog-title" data-i18n="download.changelogTitle">Novedades de esta versión</h3>
+            <ul class="changelog-list" id="changelogList"></ul>
+          </div>
+        </div>
+
+        <aside id="install-guide" class="install-card" data-reveal>
+          <h3 class="install-title" data-i18n="install.title">Cómo instalar la APK en Android</h3>
+          <p class="install-intro" data-i18n="install.intro">
+            Booky se distribuye de forma directa mediante archivo APK. Seguí estos pasos la primera vez:
+          </p>
+
+          <ol class="install-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong data-i18n="install.s1Title">Descargá el archivo</strong>
+                <p data-i18n="install.s1Desc">Tocá el botón de descarga para guardar el archivo <code>.apk</code> en tu
+                  teléfono.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong data-i18n="install.s2Title">Permití orígenes desconocidos</strong>
+                <p data-i18n="install.s2Desc">Al abrir el archivo, Android te pedirá habilitar la instalación desde tu
+                  navegador o gestor de archivos.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong data-i18n="install.s3Title">Instalá y empezá a leer</strong>
+                <p data-i18n="install.s3Desc">Completá la instalación, abrí Booky y elegí tu avatar y tema favorito. No
+                  necesitás cuenta para empezar.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="install-note">
+            <strong data-i18n="install.updateTitle">¿Ya tenés una versión anterior?</strong>
+            <p data-i18n="install.updateDesc">
+              Podés instalar la nueva APK encima de la anterior sin perder tu biblioteca, sesiones ni logros.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="./assets/icon.png" alt="Booky" width="24" height="24" class="footer-icon" />
+        <span>Booky · <span data-i18n="footer.by">Desarrollado por</span> <a href="https://github.com/mauromontenegro"
+            target="_blank" rel="noopener noreferrer">Mauro Montenegro Guzmán</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./release.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>
