@@ -11,6 +11,6 @@ Landing page bilingüe (ES/EN) para presentar **Casitask** y distribuir la APK d
 
 ### Publicar mediante GitHub Releases
 
-- La APK `2026.12.01` pesa 115 MB, por encima del límite de 100 MB por archivo del repositorio Git. No la copies a `downloads/`.
+- Publicá la APK como asset de GitHub Releases; no la copies a `downloads/` ni la agregues al historial Git de la landing.
 - Creá un Release en el repositorio elegido y adjuntá la APK como asset.
 - En `release.js`, pegá la URL directa del asset en `apkUrl` y cambiá `apkAvailable` a `true` solo después de comprobar que la descarga funciona.
